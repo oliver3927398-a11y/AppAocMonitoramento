@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Forest Monitor Pro | Sistema Inteligente de Monitoramento Florestal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #F5F7FB;
+    color: #1A2C3E;
+    overflow-x: hidden;
+}
+
+/* ========== LOGIN MODERNO ========== */
+#login {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #0B3B2F 0%, #1A5D4C 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+#login::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: floatGrid 20s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes floatGrid {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(40px, 40px); }
+}
+
+.login-box {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    padding: 42px 36px;
+    border-radius: 32px;
+    width: 420px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    z-index: 2;
+    transition: transform 0.3s ease;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #0B3B2F, #2E8B57);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.login-sub {
+    text-align: center;
+    color: #64748B;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.input-group {
+    position: relative;
+    margin: 20px 0;
+}
+
+.input-group i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    font-size: 18px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    border: 2px solid #E2E8F0;
+    border-radius: 16px;
+    font-size: 15px;
+    transition: all 0.2s;
+    background: white;
+    font-family: 'Inter', sans-serif;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #2E8B57;
+    box-shadow: 0 0 0 3px rgba(46, 139, 86, 0.1);
+}
+
+.btn-login {
+    background: linear-gradient(135deg, #0B3B2F, #2E8B57);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 12px;
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    filter: brightness(1.02);
+}
+
+/* ========== DASHBOARD PROFISSIONAL ========== */
+#app {
+    display: none;
+    background: #F5F7FB;
+}
+
+/* Sidebar aprimorada */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #0A2F26 0%, #0B3B2F 100%);
+    color: #E2E8F0;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+    transition: all 0.3s;
+    z-index: 100;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.08);
+}
+
+.sidebar-header {
+    padding: 28px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 20px;
+}
+
+.sidebar-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-header h2 i {
+    font-size: 28px;
+    color: #6FCF97;
+}
+
+.version {
+    font-size: 11px;
+    opacity: 0.6;
+    margin-top: 8px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0 16px;
+}
+
+.sidebar ul li {
+    padding: 12px 16px;
+    margin: 4px 0;
+    border-radius: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: #CBD5E1;
+}
+
+.sidebar ul li i {
+    width: 22px;
+    font-size: 18px;
+}
+
+.sidebar ul li:hover {
+    background: rgba(111, 207, 151, 0.15);
+    color: white;
+    transform: translateX(4px);
+}
+
+.sidebar ul li.active {
+    background: #2E8B57;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Conteúdo principal */
+.main {
+    margin-left: 280px;
+    padding: 32px 40px;
+    min-height: 100vh;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    background: white;
+    padding: 16px 28px;
+    border-radius: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.page-title h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0B3B2F;
+}
+
+.page-title p {
+    color: #5A6E7C;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.badge {
+    background: #EFF6F0;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2E8B57;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #0B3B2F, #2E8B57);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.card-modern {
+    background: white;
+    border-radius: 24px;
+    padding: 22px;
+    transition: all 0.25s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border: 1px solid rgba(0,0,0,0.03);
+    cursor: pointer;
+}
+
+.card-modern:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.card-header i {
+    font-size: 32px;
+    color: #2E8B57;
+    opacity: 0.8;
+}
+
+.card-modern h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #5A6E7C;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+}
+
+.card-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0B3B2F;
+    margin: 8px 0 4px;
+}
+
+.trend {
+    font-size: 13px;
+    color: #7F8C8D;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.trend.up { color: #2E8B57; }
+.trend.down { color: #E53E3E; }
+
+/* Mapa interativo simulado */
+.map-container {
+    background: white;
+    border-radius: 28px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    margin-top: 12px;
+}
+
+.map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.map-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1A2C3E;
+}
+
+.map-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.map-btn {
+    background: #F1F5F9;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 40px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.map-btn:hover {
+    background: #E2E8F0;
+}
+
+.map-area {
+    background: linear-gradient(145deg, #EAF7ED, #D4E8DA);
+    height: 380px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #C5E0D4;
+}
+
+.map-placeholder {
+    text-align: center;
+    z-index: 2;
+}
+
+.map-placeholder i {
+    font-size: 56px;
+    color: #2E8B57;
+    margin-bottom: 12px;
+    opacity: 0.7;
+}
+
+.map-placeholder p {
+    color: #2C5A47;
+    font-weight: 500;
+}
+
+.coord-info {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #4A6A5E;
+    background: rgba(46, 139, 86, 0.1);
+    padding: 8px 16px;
+    border-radius: 40px;
+}
+
+/* Alertas */
+.alert-bar {
+    background: #FFF9E6;
+    border-left: 4px solid #F59E0B;
+    padding: 14px 20px;
+    border-radius: 16px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.alert-bar i {
+    color: #F59E0B;
+    font-size: 20px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 0;
+        transform: translateX(-100%);
+    }
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .login-box {
+        width: 90%;
+        padding: 32px 24px;
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #E2E8F0;
+}
+::-webkit-scrollbar-thumb {
+    background: #2E8B57;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+    <div class="login-box">
+        <h2><i class="fas fa-tree"></i> Forest Monitor Pro</h2>
+        <div class="login-sub">Sistema avançado de gestão florestal</div>
+        
+        <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="text" id="username" placeholder="usuário@forestmonitor.com" value="admin@forest.com">
+        </div>
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" placeholder="••••••••" value="forest2024">
+        </div>
+        
+        <button class="btn-login" onclick="entrar()">
+            <i class="fas fa-sign-in-alt"></i> Acessar Dashboard
+        </button>
+        <p style="text-align: center; margin-top: 20px; font-size: 12px; color: #94A3B8;">Demo: clique em Entrar para continuar</p>
+    </div>
+</div>
+
+<div id="app">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-leaf"></i> Forest Monitor</h2>
+            <div class="version">PRO v3.0 | Geointelligence</div>
+        </div>
+        <ul>
+            <li class="active" onclick="setActive(this)"><i class="fas fa-chart-line"></i> Dashboard</li>
+            <li onclick="setActive(this)"><i class="fas fa-map-marked-alt"></i> Mapa Interativo</li>
+            <li onclick="setActive(this)"><i class="fas fa-seedling"></i> Plantio Inteligente</li>
+            <li onclick="setActive(this)"><i class="fas fa-bug"></i> Controle de Formigas</li>
+            <li onclick="setActive(this)"><i class="fas fa-spider"></i> Pragas & Vetores</li>
+            <li onclick="setActive(this)"><i class="fas fa-virus"></i> Fitopatologias</li>
+            <li onclick="setActive(this)"><i class="fas fa-fire-extinguisher"></i> Prevenção Incêndios</li>
+            <li onclick="setActive(this)"><i class="fas fa-draw-polygon"></i> Georreferenciamento</li>
+            <li onclick="setActive(this)"><i class="fas fa-satellite-dish"></i> Imagens Satélite</li>
+            <li onclick="setActive(this)"><i class="fas fa-file-alt"></i> Relatórios Técnicos</li>
+            <li onclick="setActive(this)"><i class="fas fa-sliders-h"></i> Configurações</li>
+        </ul>
+    </div>
+
+    <div class="main">
+        <div class="top-bar">
+            <div class="page-title">
+                <h1>Painel de Monitoramento</h1>
+                <p><i class="fas fa-map-pin"></i> Última atualização: agora mesmo • Dados em tempo real</p>
+            </div>
+            <div class="user-info">
+                <div class="badge"><i class="fas fa-shield-alt"></i> Floresta Viva</div>
+                <div class="avatar">AG</div>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card-modern">
+                <div class="card-header">
+                    <i class="fas fa-tree"></i>
+                    <i class="fas fa-chart-simple" style="font-size: 20px; opacity: 0.5;"></i>
+                </div>
+                <h3>Área Plantada Total</h3>
+                <div class="card-value">1.284 <span style="font-size: 16px;">ha</span></div>
+                <div class="trend up"><i class="fas fa-arrow-up"></i> +12% em relação a 2023</div>
+            </div>
+            <div class="card-modern">
+                <div class="card-header">
+                    <i class="fas fa-ants"></i>
+                </div>
+                <h3>Ocorrências Formiga-cortadeira</h3>
+                <div class="card-value">24 <span style="font-size: 16px;">ninhos</span></div>
+                <div class="trend down"><i class="fas fa-chart-line"></i> -8% controle biológico</div>
+            </div>
+            <div class="card-modern">
+                <div class="card-header">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <h3>Índice de Risco Incêndio</h3>
+                <div class="card-value">Baixo <span style="font-size: 14px;">(RIS-2)</span></div>
+                <div class="trend"><i class="fas fa-cloud-sun"></i> Umidade 76%</div>
+            </div>
+            <div class="card-modern">
+                <div class="card-header">
+                    <i class="fas fa-satellite"></i>
+                </div>
+                <h3>Satélite Sentinel-2</h3>
+                <div class="card-value">Sincronizado</div>
+                <div class="trend"><i class="fas fa-check-circle" style="color:#2E8B57;"></i> Última captura: 02/12/2024</div>
+            </div>
+        </div>
+
+        <!-- Mapa Georreferenciado Avançado -->
+        <div class="map-container">
+            <div class="map-header">
+                <h3><i class="fas fa-map"></i> Mapa Georreferenciado - Talhões e Parcelas</h3>
+                <div class="map-controls">
+                    <button class="map-btn" onclick="simularZoom()"><i class="fas fa-search-plus"></i> Zoom</button>
+                    <button class="map-btn" onclick="atualizarCoords()"><i class="fas fa-location-dot"></i> Minha localização</button>
+                </div>
+            </div>
+            <div class="map-area" id="mapArea">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p style="font-weight: 600;">Sistema de Mapeamento Integrado</p>
+                    <p style="font-size: 13px; margin-top: 6px;">Lat: -23.5505° | Lon: -46.6333° (Centro Operacional)</p>
+                    <div class="coord-info" id="coordInfoDisplay">
+                        <i class="fas fa-draw-polygon"></i> Polígono florestal ativo: 42 hectares
+                    </div>
+                </div>
+            </div>
+            <div class="alert-bar" id="dynamicAlert">
+                <i class="fas fa-leaf"></i>
+                <span><strong>Monitoramento ativo:</strong> Nenhuma anomalia térmica detectada nos últimos 30 minutos.</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Sistema de login profissional
+function entrar() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+    
+    // Simulação de validação mais realista
+    if(user.trim() !== "" && pass.trim() !== "") {
+        // Efeito de transição suave
+        document.getElementById("login").style.opacity = "0";
+        setTimeout(() => {
+            document.getElementById("login").style.display = "none";
+            document.getElementById("app").style.display = "block";
+            // Pequena animação de entrada
+            document.querySelector(".main").style.animation = "fadeInUp 0.5s ease-out";
+            carregarDadosAtualizados();
+            iniciarSimulacaoAlertas();
+        }, 300);
+    } else {
+        alert("⚠️ Por favor, informe usuário e senha para acessar o sistema.");
+    }
+}
+
+// Atualização dinâmica nos cards com dados inteligentes
+function carregarDadosAtualizados() {
+    // Simulação de API com dados randomizados realistas
+    const hectares = (1284 + Math.floor(Math.random() * 30) - 15).toLocaleString();
+    const formigas = (24 + Math.floor(Math.random() * 6) - 3);
+    const risco = ["Baixo (RIS-2)", "Moderado (RIS-3)", "Crítico (RIS-4)"];
+    const riscoIdx = Math.random() > 0.7 ? 1 : 0;
+    
+    const cards = document.querySelectorAll(".card-value");
+    if(cards.length >= 4) {
+        cards[0].innerHTML = hectares + " <span style=\"font-size: 16px;\">ha</span>";
+        cards[1].innerHTML = formigas + " <span style=\"font-size: 16px;\">ninhos</span>";
+        cards[2].innerHTML = risco[riscoIdx];
+        
+        // Atualizar alerta conforme risco
+        const alertSpan = document.querySelector(".alert-bar span");
+        if(riscoIdx === 1 && alertSpan) {
+            alertSpan.innerHTML = "<strong>Atenção:</strong> Risco de incêndio moderado nas áreas norte. Monitore temperatura.";
+            document.querySelector(".alert-bar").style.borderLeftColor = "#F59E0B";
+            document.querySelector(".alert-bar i").style.color = "#F59E0B";
+        } else if(riscoIdx === 2) {
+            alertSpan.innerHTML = "<strong>ALERTA CRÍTICO:</strong> Risco elevado de incêndio! Equipes em alerta máximo.";
+            document.querySelector(".alert-bar").style.borderLeftColor = "#DC2626";
+            document.querySelector(".alert-bar i").style.color = "#DC2626";
+        } else {
+            alertSpan.innerHTML = "<strong>Monitoramento ativo:</strong> Nenhuma anomalia térmica detectada nos últimos 30 minutos.";
+            document.querySelector(".alert-bar").style.borderLeftColor = "#F59E0B";
+        }
+    }
+}
+
+// Simulação de alertas dinâmicos sobre formigas e pragas
+function iniciarSimulacaoAlertas() {
+    setInterval(() => {
+        const randomEvent = Math.random();
+        const alertDiv = document.querySelector(".alert-bar");
+        if (!alertDiv) return;
+        
+        if(randomEvent > 0.85) {
+            const formigasAtual = Math.floor(Math.random() * 12) + 18;
+            alertDiv.innerHTML = `<i class="fas fa-bug"></i><span><strong>Alerta biológico:</strong> Novos focos de formiga cortadeira detectados no talhão 7B. ${formigasAtual} ocorrências estimadas.</span>`;
+            alertDiv.style.borderLeftColor = "#E53E3E";
+            setTimeout(() => {
+                if(document.querySelector(".alert-bar")) {
+                    const alertSpanRestore = document.querySelector(".alert-bar span");
+                    if(alertSpanRestore) alertSpanRestore.innerHTML = "<strong>Monitoramento ativo:</strong> Nenhuma anomalia térmica detectada nos últimos 30 minutos.";
+                    alertDiv.style.borderLeftColor = "#F59E0B";
+                }
+            }, 5000);
+        } else if(randomEvent > 0.75) {
+            alertDiv.innerHTML = `<i class="fas fa-fire-extinguisher"></i><span><strong>Prevenção:</strong> Brigada realiza ronda na região sul. Umidade relativa do ar estável.</span>`;
+            setTimeout(() => {
+                if(document.querySelector(".alert-bar")) {
+                    const span = document.querySelector(".alert-bar span");
+                    if(span) span.innerHTML = "<strong>Monitoramento ativo:</strong> Nenhuma anomalia térmica detectada nos últimos 30 minutos.";
+                }
+            }, 4000);
+        }
+    }, 12000);
+}
+
+// Função para navegação ativa no menu
+function setActive(element) {
+    const allItems = document.querySelectorAll('.sidebar ul li');
+    allItems.forEach(item => item.classList.remove('active'));
+    element.classList.add('active');
+    
+    // Simular atualização do conteúdo principal (feedback ao usuário)
+    const tituloPainel = document.querySelector('.page-title h1');
+    const textoOriginal = tituloPainel.innerText;
+    const nomeItem = element.innerText.trim();
+    
+    if(nomeItem !== "Dashboard") {
+        tituloPainel.innerHTML = `<i class="fas fa-arrow-right"></i> ${nomeItem}`;
+        setTimeout(() => {
+            tituloPainel.innerHTML = textoOriginal;
+        }, 1200);
+        // Exibir notificação suave
+        const notif = document.createElement('div');
+        notif.innerText = `📌 Navegando para: ${nomeItem} (simulação de módulo)`;
+        notif.style.position = 'fixed';
+        notif.style.bottom = '20px';
+        notif.style.right = '20px';
+        notif.style.background = '#0B3B2F';
+        notif.style.color = 'white';
+        notif.style.padding = '10px 18px';
+        notif.style.borderRadius = '40px';
+        notif.style.fontSize = '13px';
+        notif.style.zIndex = '999';
+        notif.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+        document.body.appendChild(notif);
+        setTimeout(() => notif.remove(), 2000);
+    }
+}
+
+// Interação com coordenadas geográficas
+function atualizarCoords() {
+    const coordDisplay = document.getElementById("coordInfoDisplay");
+    if(coordDisplay) {
+        const lat = (-23.5 + (Math.random() * 0.5 - 0.25)).toFixed(4);
+        const lng = (-46.6 + (Math.random() * 0.4 - 0.2)).toFixed(4);
+        coordDisplay.innerHTML = `<i class="fas fa-satellite"></i> Coordenadas atuais: ${lat}° S, ${lng}° O | Polígono ativo: ${Math.floor(Math.random() * 80 + 20)} hectares`;
+        
+        const mapPlaceholder = document.querySelector(".map-placeholder p");
+        if(mapPlaceholder) {
+            mapPlaceholder.innerHTML = `Lat: ${lat}° | Lon: ${lng}° (Georreferência dinâmica)`;
+        }
+    }
+}
+
+function simularZoom() {
+    const mapArea = document.getElementById("mapArea");
+    if(mapArea) {
+        mapArea.style.transform = "scale(1.01)";
+        setTimeout(() => {
+            mapArea.style.transform = "scale(1)";
+        }, 200);
+        const zoomMsg = document.createElement('div');
+        zoomMsg.innerText = "🔍 Zoom aproximado: visualizando detalhes do talhão 12";
+        zoomMsg.style.position = "absolute";
+        zoomMsg.style.bottom = "20px";
+        zoomMsg.style.left = "50%";
+        zoomMsg.style.transform = "translateX(-50%)";
+        zoomMsg.style.background = "rgba(0,0,0,0.7)";
+        zoomMsg.style.color = "white";
+        zoomMsg.style.padding = "6px 14px";
+        zoomMsg.style.borderRadius = "30px";
+        zoomMsg.style.fontSize = "12px";
+        zoomMsg.style.zIndex = "20";
+        mapArea.style.position = "relative";
+        mapArea.appendChild(zoomMsg);
+        setTimeout(() => zoomMsg.remove(), 1500);
+    }
+}
+
+// Inicialização adicional ao carregar dashboard
+function inicializarDashboard() {
+    if(document.getElementById("app").style.display === "block") {
+        carregarDadosAtualizados();
+    }
+}
+
+// Observer para quando o dashboard se tornar visível
+const observer = new MutationObserver(() => {
+    if(document.getElementById("app").style.display === "block") {
+        carregarDadosAtualizados();
+        if(!window._alertStarted) {
+            iniciarSimulacaoAlertas();
+            window._alertStarted = true;
+        }
+    }
+});
+observer.observe(document.getElementById("app"), { attributes: true, attributeFilter: ["style"] });
+
+// Permitir login com Enter
+document.addEventListener('keypress', function(e) {
+    if(e.key === 'Enter' && document.getElementById("login").style.display !== "none") {
+        entrar();
+    }
+});
+</script>
+</body>
+</html>
